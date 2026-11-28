@@ -25,9 +25,9 @@ export default defineNuxtConfig({
   fonts: {
     provider: 'google',
     families: [
-      { name: 'Noto Serif', provider: 'google', weights: [400, 600, 700] },
-      { name: 'Noto Sans', provider: 'google', weights: [400, 500, 600, 700] },
-      { name: 'Noto Sans Thai', provider: 'google', weights: [400, 500, 600, 700] }
+      { name: 'Noto Serif', weights: [400, 600, 700] },
+      { name: 'Noto Sans', weights: [400, 500, 600, 700] },
+      { name: 'Noto Sans Thai', weights: [400, 500, 600, 700] }
     ]
   },
   vite: {
