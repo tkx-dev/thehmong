@@ -78,6 +78,10 @@
   --border: var(--color-neutral-200);
   --brand: var(--color-primary-600);
   --brand-foreground: #fff;
+  --brand-subtle: var(--color-primary-50);
+  --surface-muted: var(--color-neutral-100);
+  --accent: var(--color-accent-800);
+  --accent-foreground: #fff;
   --ring: var(--color-primary-500);
 }
 
@@ -89,6 +93,10 @@
   --border: var(--color-neutral-800);
   --brand: var(--color-primary-400);
   --brand-foreground: var(--color-primary-950);
+  --brand-subtle: var(--color-primary-950);
+  --surface-muted: var(--color-neutral-800);
+  --accent: var(--color-accent-400);
+  --accent-foreground: var(--color-neutral-950);
   --ring: var(--color-primary-400);
 }
 
@@ -100,11 +108,26 @@
   --color-border: var(--border);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-subtle: var(--brand-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
+
+  --font-sans: "Noto Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --font-serif: "Noto Serif", "Noto Sans Thai", Georgia, serif;
 }
 
 @layer base {
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
   }
 }
