@@ -46,7 +46,7 @@ const cropped = computed(() => props.fill || !!props.ratio)
         densities="x1 x2"
         :loading="priority ? 'eager' : 'lazy'"
         :fetchpriority="priority ? 'high' : undefined"
-        :preload="priority"
+        :preload="priority ? { fetchPriority: 'high' } : false"
         :class="['block w-full', cropped ? 'h-full object-cover' : 'h-auto', imgClass]"
       />
     </div>
@@ -60,7 +60,10 @@ const cropped = computed(() => props.fill || !!props.ratio)
           <a :href="image.sourceUrl" :class="linkClass">{{ image.credit }}</a>
         </template>
         <template #license>
-          <a :href="image.licenseUrl" :class="linkClass">{{ image.license }}</a>
+          <a v-if="image.licenseUrl" :href="image.licenseUrl" :class="linkClass">{{ image.license }}</a>
+          <template v-else>
+            {{ image.license }}
+          </template>
         </template>
       </i18n-t>
     </figcaption>

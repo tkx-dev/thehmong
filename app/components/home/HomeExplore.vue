@@ -23,7 +23,7 @@ const { t } = useI18n()
             :image="domain.image"
             :icon="domain.icon"
             ratio="3/2"
-            sizes="sm:100vw md:50vw lg:33vw xl:320px"
+            sizes="639:100vw sm:50vw lg:33vw xl:320px"
           >
             <p class="mt-2 text-base text-pretty text-muted">
               {{ t(`home.explore.domains.${domain.key}`) }}

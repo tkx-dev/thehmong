@@ -35,7 +35,7 @@ const objectPosition = (image?: ImageAsset) =>
             :image="topic.image"
             :icon="topic.icon"
             ratio="4/3"
-            sizes="sm:100vw md:50vw lg:320px"
+            sizes="639:100vw sm:50vw lg:320px"
             :img-class="objectPosition(topic.image)"
           >
             <template #before>

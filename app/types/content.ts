@@ -17,7 +17,8 @@ export interface ImageAsset {
   height: number
   credit: string
   license: string
-  licenseUrl: string
+  /** Licence deed URL; when absent the licence name renders as plain text. */
+  licenseUrl?: string
   sourceUrl: string
 }
 
