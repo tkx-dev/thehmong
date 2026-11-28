@@ -2,5 +2,42 @@
   "site": {
     "name": "The Hmong",
     "tagline": "A knowledge platform about the Hmong people"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
+    "history": "History",
+    "timeline": "Timeline",
+    "culture": "Culture",
+    "people": "People",
+    "clans": "Clans",
+    "population": "Population",
+    "places": "Places",
+    "gallery": "Gallery",
+    "about": "About",
+    "search": "Search"
+  },
+  "header": {
+    "primaryNav": "Primary",
+    "mobileNav": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeLink": "{name}, home"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
+  "footer": {
+    "navLabel": "Footer",
+    "mission": "A respectful, sourced and freely accessible record of Hmong history, culture and people, for the Hmong community and everyone who wants to learn.",
+    "groups": {
+      "explore": "Explore",
+      "communities": "Communities",
+      "project": "Project"
+    },
+    "copyright": "© {year} {name}. Content is shared for education and remembrance."
   }
 }

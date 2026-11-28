@@ -131,3 +131,21 @@
     @apply font-serif;
   }
 }
+
+/* Keep in-page targets and focused elements clear of the sticky header. */
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+/* Thin zig-zag band echoing paj ntaub triangle borders. Decorative only. */
+@utility textile-stripe {
+  height: 6px;
+  background-color: var(--brand);
+  background-image:
+    linear-gradient(135deg, var(--accent) 25%, transparent 25%),
+    linear-gradient(225deg, var(--accent) 25%, transparent 25%);
+  background-position: 0 0;
+  background-size: 12px 12px;
+}
