@@ -17,7 +17,8 @@
     "places": "Places",
     "gallery": "Gallery",
     "about": "About",
-    "search": "Search"
+    "search": "Search",
+    "sources": "Sources"
   },
   "header": {
     "primaryNav": "Primary",
@@ -39,6 +40,14 @@
       "project": "Project"
     },
     "copyright": "© {year} {name}. Content is shared for education and remembrance."
+  },
+  "comingSoon": {
+    "eyebrow": "Coming soon",
+    "message": "This section is being prepared with care. Every account will be sourced and reviewed before it is published.",
+    "back": "Back to home"
+  },
+  "seo": {
+    "comingSoonDescription": "{section} on The Hmong is coming soon. This section is being prepared with sourced, respectful content."
   },
   "home": {
     "seo": {
