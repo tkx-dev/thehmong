@@ -34,7 +34,7 @@ export const homeMock = (): HomeData => ({
     { slug: 'placeholder-person-d', name: 'Placeholder Person D', field: 'Placeholder field', lifespan: '0000–0000', summary: 'Dummy profile summary.' }
   ],
   population: {
-    globalEstimate: 4000000,
+    globalEstimate: 6000000,
     year: 2020,
     source: SOURCE,
     figures: [

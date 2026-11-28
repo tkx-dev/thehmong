@@ -13,6 +13,7 @@ const groups = computed(() => [
     id: 'project',
     items: [
       ...byKey(['gallery', 'about']).map(i => ({ label: t(`nav.${i.key}`), to: i.to })),
+      { label: t('nav.sources'), to: '/sources' },
       { label: t('nav.search'), to: '/search' }
     ]
   }

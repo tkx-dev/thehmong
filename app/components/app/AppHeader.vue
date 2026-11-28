@@ -29,7 +29,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
     <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2 sm:px-6 lg:px-8">
       <AppLogo class="shrink-0" />
 
-      <nav :aria-label="t('header.primaryNav')" class="hidden min-w-0 flex-1 lg:block">
+      <nav :aria-label="t('header.primaryNav')" class="hidden min-w-0 flex-1 xl:block">
         <ul class="flex flex-wrap items-center justify-center gap-x-1 gap-y-0">
           <li v-for="item in navItems" :key="item.key">
             <NuxtLinkLocale
@@ -46,7 +46,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
         </ul>
       </nav>
 
-      <div class="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
+      <div class="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
         <NuxtLinkLocale
           to="/search"
           :class="['inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted aria-[current=page]:text-brand', focusRing]"
@@ -63,7 +63,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
           :aria-expanded="open"
           :aria-controls="menuId"
           :aria-label="open ? t('header.closeMenu') : t('header.openMenu')"
-          :class="['inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-surface-muted lg:hidden', focusRing]"
+          :class="['inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-surface-muted xl:hidden', focusRing]"
           @click="open = !open"
         >
           <Icon :name="open ? 'lucide:x' : 'lucide:menu'" class="size-6" aria-hidden="true" />
@@ -75,7 +75,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
       v-show="open"
       :id="menuId"
       :aria-label="t('header.mobileNav')"
-      class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
+      class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background xl:hidden"
     >
       <ul class="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:grid-cols-2 sm:px-6">
         <li v-for="item in navItems" :key="item.key">
@@ -86,6 +86,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
               'aria-[current=page]:border-accent aria-[current=page]:bg-brand-subtle aria-[current=page]:text-brand',
               focusRing
             ]"
+            @click="close()"
           >
             {{ t(`nav.${item.key}`) }}
           </NuxtLinkLocale>
