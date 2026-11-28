@@ -17,13 +17,14 @@ const { t } = useI18n()
       />
       <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
         <li v-for="domain in domains" :key="domain.key">
-          <UiCard :to="domain.to">
-            <span class="inline-flex size-12 items-center justify-center rounded-md bg-brand-subtle text-brand">
-              <Icon :name="domain.icon" class="size-6" aria-hidden="true" />
-            </span>
-            <h3 class="mt-5 font-serif text-xl font-semibold text-foreground group-hover:text-brand">
-              {{ t(`nav.${domain.key}`) }}
-            </h3>
+          <UiMediaCard
+            :to="domain.to"
+            :title="t(`nav.${domain.key}`)"
+            :image="domain.image"
+            :icon="domain.icon"
+            ratio="3/2"
+            sizes="sm:100vw md:50vw lg:33vw xl:320px"
+          >
             <p class="mt-2 text-base text-pretty text-muted">
               {{ t(`home.explore.domains.${domain.key}`) }}
             </p>
@@ -33,7 +34,7 @@ const { t } = useI18n()
                 <Icon name="lucide:arrow-right" class="size-4 shrink-0 text-brand" aria-hidden="true" />
               </span>
             </template>
-          </UiCard>
+          </UiMediaCard>
         </li>
       </ul>
     </div>

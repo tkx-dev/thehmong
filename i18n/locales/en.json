@@ -94,6 +94,10 @@
       "viewAll": "View the full timeline",
       "category": "Category"
     },
+    "band": {
+      "label": "Featured quote and landscape photograph",
+      "attribution": "— {name}"
+    },
     "people": {
       "eyebrow": "People",
       "title": "Featured people",

@@ -12,21 +12,30 @@ const props = withDefaults(defineProps<{
   creditPosition?: 'below' | 'overlay'
   /** Extra classes for the <img> (object-position etc.). */
   imgClass?: string
+  /** Fill the positioned parent (absolute inset-0) and crop with object-cover. */
+  fill?: boolean
 }>(), {
   sizes: undefined,
   priority: false,
   ratio: undefined,
   creditPosition: 'below',
-  imgClass: undefined
+  imgClass: undefined,
+  fill: false
 })
 
-const linkClass = 'underline underline-offset-2 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background rounded-sm'
+// Hover keeps the caption's own colour and thickens the underline: text-brand
+// drops below 4.5:1 on the translucent overlay over a worst-case photo.
+const linkClass = 'underline underline-offset-2 hover:decoration-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background rounded-sm'
 const overlay = computed(() => props.creditPosition === 'overlay')
+const cropped = computed(() => props.fill || !!props.ratio)
 </script>
 
 <template>
-  <figure :class="['min-w-0', overlay && 'relative']">
-    <div :class="ratio ? 'overflow-hidden' : undefined" :style="ratio ? { aspectRatio: ratio } : undefined">
+  <figure :class="['min-w-0', fill ? 'absolute inset-0' : overlay && 'relative']">
+    <div
+      :class="[cropped && 'overflow-hidden', fill && 'h-full']"
+      :style="ratio && !fill ? { aspectRatio: ratio } : undefined"
+    >
       <NuxtImg
         :src="image.src"
         :alt="image.alt"
@@ -38,13 +47,13 @@ const overlay = computed(() => props.creditPosition === 'overlay')
         :loading="priority ? 'eager' : 'lazy'"
         :fetchpriority="priority ? 'high' : undefined"
         :preload="priority"
-        :class="['block h-auto w-full', ratio && 'h-full object-cover', imgClass]"
+        :class="['block w-full', cropped ? 'h-full object-cover' : 'h-auto', imgClass]"
       />
     </div>
     <figcaption
       :class="overlay
-        ? 'absolute bottom-0 right-0 max-w-full break-words rounded-tl-md bg-background/80 px-2 py-1 text-xs text-foreground'
-        : 'mt-2 break-words text-xs text-muted'"
+        ? 'absolute bottom-0 right-0 z-10 max-w-full break-words rounded-tl-md bg-background/80 px-2 py-1 text-xs text-foreground'
+        : 'relative z-10 mt-2 break-words text-xs text-muted'"
     >
       <i18n-t keypath="media.photoCredit" tag="span">
         <template #credit>

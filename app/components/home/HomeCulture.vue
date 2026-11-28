@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import type { CultureTopic } from '~/types/content'
+import type { CultureTopic, ImageAsset } from '~/types/content'
 
 defineProps<{ culture: CultureTopic[] }>()
 
 const { t } = useI18n()
+
+// Portrait sources (the lusheng) are cropped to landscape: keep the upper-middle
+// part, where the pipes and wind chamber sit, rather than the plinth.
+const objectPosition = (image?: ImageAsset) =>
+  image && image.height > image.width ? 'object-[50%_40%]' : 'object-center'
 </script>
 
 <template>
@@ -24,25 +29,26 @@ const { t } = useI18n()
 
       <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         <li v-for="topic in culture" :key="topic.slug">
-          <UiCard :to="`/culture/${topic.slug}`">
-            <template #media>
-              <div class="textile-stripe" aria-hidden="true" />
+          <UiMediaCard
+            :to="`/culture/${topic.slug}`"
+            :title="topic.title"
+            :image="topic.image"
+            :icon="topic.icon"
+            ratio="4/3"
+            sizes="sm:100vw md:50vw lg:320px"
+            :img-class="objectPosition(topic.image)"
+          >
+            <template #before>
+              <p class="mb-3">
+                <span class="inline-flex rounded-full border border-border px-3 py-0.5 text-xs font-semibold tracking-wide text-muted uppercase">
+                  {{ topic.category }}
+                </span>
+              </p>
             </template>
-            <div class="flex items-center justify-between gap-3">
-              <span class="inline-flex size-12 items-center justify-center rounded-md bg-brand-subtle text-brand">
-                <Icon :name="topic.icon" class="size-6" aria-hidden="true" />
-              </span>
-              <span class="rounded-full border border-border px-3 py-0.5 text-xs font-semibold tracking-wide text-muted uppercase">
-                {{ topic.category }}
-              </span>
-            </div>
-            <h3 class="mt-5 font-serif text-xl font-semibold text-foreground group-hover:text-brand">
-              {{ topic.title }}
-            </h3>
             <p class="mt-2 text-base text-pretty text-muted">
               {{ topic.summary }}
             </p>
-          </UiCard>
+          </UiMediaCard>
         </li>
       </ul>
     </div>
