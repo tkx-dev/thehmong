@@ -1,0 +1,122 @@
+[
+  {
+    "file": "/images/home/hero-sapa-terraces.jpg",
+    "alt": "Sunbeams break through clouds over terraced rice fields on the green hillsides near Trung Chải, Sa Pa, in northern Vietnam",
+    "width": 2400,
+    "height": 1600,
+    "credit": "Phi Phi Hoang / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ray_over_terrace_rice_field_in_Sapa_-_Trung_Chải..jpg",
+    "use": "hero"
+  },
+  {
+    "file": "/images/home/intro-hmong-embroidery.jpg",
+    "alt": "Close-up of an old embroidered textile with orange and pink cross-stitch star motifs between bands of indigo-dyed cotton, described by the photographer as Hmong work from Vietnam",
+    "width": 1400,
+    "height": 927,
+    "credit": "Lamiot / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TissusVietnam_0335.JPG",
+    "use": "intro"
+  },
+  {
+    "file": "/images/home/band-ha-giang.jpg",
+    "alt": "Terraced hillsides and layered mountain ridges stretching into the haze in Hà Giang province, northern Vietnam",
+    "width": 2000,
+    "height": 1335,
+    "credit": "Benjamin Smith / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hà_Giang_province_landscape.jpg",
+    "use": "band"
+  },
+  {
+    "file": "/images/home/domain-history-plain-of-jars.jpg",
+    "alt": "Large ancient stone jars on a dry grassy plain at Site 1 of the Plain of Jars in Laos",
+    "width": 1600,
+    "height": 1059,
+    "credit": "Jakub Hałun / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171115_Plain_of_Jars_Laos_2506_DxO.jpg",
+    "use": "domain:history"
+  },
+  {
+    "file": "/images/home/domain-timeline-museum-gallery.jpg",
+    "alt": "Gallery at the Hmong Cultural Center Museum in Saint Paul, Minnesota, with a 'Hmong Minnesota Yesterday Today' wall display, framed portraits and glass cases of objects",
+    "width": 2000,
+    "height": 1500,
+    "credit": "Myotus / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hmong_Cultural_Center_Museum-11.jpg",
+    "use": "domain:timeline"
+  },
+  {
+    "file": "/images/home/domain-culture-embroidery-display.jpg",
+    "alt": "Framed embroidered panels on a wall above a glass display case of embroidery at the Hmong Cultural Center Museum in Saint Paul, Minnesota",
+    "width": 1600,
+    "height": 1200,
+    "credit": "Myotus / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hmong_Cultural_Center_Museum-08.jpg",
+    "use": "domain:culture"
+  },
+  {
+    "file": "/images/home/domain-clans-oudomxay-village.jpg",
+    "alt": "Wooden houses with metal roofs, one raised on posts, beside a dirt path in a Hmong village in Oudomxay Province, Laos",
+    "width": 2000,
+    "height": 1333,
+    "credit": "Gerd Eichmann / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oudomxay-Xong_Ya-16-gje.jpg",
+    "use": "domain:clans"
+  },
+  {
+    "file": "/images/home/domain-places-giang-chu-phin.jpg",
+    "alt": "Steep green mountain valley with a forested hollow and winding paths near Giàng Chu Phìn in Mèo Vạc district, Hà Giang province, Vietnam",
+    "width": 2000,
+    "height": 1335,
+    "credit": "Benjamin Smith / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giàng_Chu_Phìn_-_01.jpg",
+    "use": "domain:places"
+  },
+  {
+    "file": "/images/home/culture-0-pleated-skirt.jpg",
+    "alt": "Close-up of a finely pleated Hmong skirt with white and indigo stripes above red and blue patterned panels, on display at the Vietnam Museum of Ethnology in Hanoi",
+    "width": 1600,
+    "height": 1066,
+    "credit": "Daderot / Wikimedia Commons",
+    "license": "CC0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skirt,_Hmong_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC03034.JPG",
+    "use": "culture:0"
+  },
+  {
+    "file": "/images/home/culture-1-lusheng.jpg",
+    "alt": "A lusheng from Guangxi, a mouth organ made of bamboo pipes set in a long wooden wind chamber, displayed at the Cultural Palace of Nationalities in Beijing",
+    "width": 1050,
+    "height": 1400,
+    "credit": "Yumeto / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20211226_Lusheng_in_the_Cultural_Palace_of_Nationalities.jpg",
+    "use": "culture:1"
+  },
+  {
+    "file": "/images/home/culture-2-hmong-feast.jpg",
+    "alt": "Plates of rice, boiled meat, cooked greens and other dishes laid out on a wooden table for a Hmong feast",
+    "width": 2000,
+    "height": 1500,
+    "credit": "joaquin uy / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hmong_cuisine_-_feast_in_Jim_Xoix_closeup.jpg",
+    "use": "culture:2"
+  },
+  {
+    "file": "/images/home/culture-3-story-cloths.jpg",
+    "alt": "Two framed embroidered story cloths at the Hmong Cultural Center Museum in Saint Paul; one shows figures in varied dress around a map of Laos and is labelled 'Many different people in Laos'",
+    "width": 2000,
+    "height": 1500,
+    "credit": "Myotus / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hmong_Cultural_Center_Museum-01.jpg",
+    "use": "culture:3"
+  }
+]
