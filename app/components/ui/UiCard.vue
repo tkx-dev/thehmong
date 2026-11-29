@@ -1,0 +1,38 @@
+<script setup lang="ts">
+const props = withDefaults(defineProps<{
+  /** Internal route. When set, the whole card renders as one link. */
+  to?: string
+  /** Wrapper element when `to` is not set. */
+  as?: 'article' | 'div' | 'li' | 'section'
+  /** Apply the default inner padding to the body and footer. */
+  padded?: boolean
+}>(), {
+  to: undefined,
+  as: 'article',
+  padded: true
+})
+
+const NuxtLinkLocale = resolveComponent('NuxtLinkLocale')
+const root = computed(() => (props.to ? NuxtLinkLocale : props.as))
+</script>
+
+<template>
+  <component
+    :is="root"
+    :to="to"
+    :class="[
+      'group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface text-foreground',
+      to && 'transition-colors duration-150 hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+    ]"
+  >
+    <div v-if="$slots.media" class="shrink-0">
+      <slot name="media" />
+    </div>
+    <div :class="['flex flex-1 flex-col break-words', padded && 'p-6']">
+      <slot />
+    </div>
+    <div v-if="$slots.footer" :class="['border-t border-border', padded && 'px-6 py-4']">
+      <slot name="footer" />
+    </div>
+  </component>
+</template>

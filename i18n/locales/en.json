@@ -1,0 +1,129 @@
+{
+  "site": {
+    "name": "The Hmong",
+    "tagline": "A knowledge platform about the Hmong people"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
+    "history": "History",
+    "timeline": "Timeline",
+    "culture": "Culture",
+    "people": "People",
+    "clans": "Clans",
+    "population": "Population",
+    "places": "Places",
+    "gallery": "Gallery",
+    "about": "About",
+    "search": "Search",
+    "sources": "Sources"
+  },
+  "header": {
+    "primaryNav": "Primary",
+    "mobileNav": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeLink": "{name}, home"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
+  "footer": {
+    "navLabel": "Footer",
+    "mission": "A respectful, sourced and freely accessible record of Hmong history, culture and people, for the Hmong community and everyone who wants to learn.",
+    "groups": {
+      "explore": "Explore",
+      "communities": "Communities",
+      "project": "Project"
+    },
+    "copyright": "© {year} {name}. Content is shared for education and remembrance."
+  },
+  "comingSoon": {
+    "eyebrow": "Coming soon",
+    "message": "This section is being prepared with care. Every account will be sourced and reviewed before it is published.",
+    "back": "Back to home"
+  },
+  "seo": {
+    "comingSoonDescription": "{section} on The Hmong is coming soon. This section is being prepared with sourced, respectful content."
+  },
+  "home": {
+    "seo": {
+      "title": "Hmong history, culture and people",
+      "description": "Explore the history, timeline, culture, people, clans and population of the Hmong, in a respectful and sourced knowledge platform."
+    },
+    "status": {
+      "loading": "Loading the home page…",
+      "errorTitle": "This page could not be loaded",
+      "errorBody": "Something went wrong while loading the content. Please try again in a moment.",
+      "retry": "Try again"
+    },
+    "hero": {
+      "eyebrow": "A knowledge platform",
+      "primaryCta": "Explore the history",
+      "secondaryCta": "Browse the timeline"
+    },
+    "intro": {
+      "eyebrow": "Introduction",
+      "title": "Who are the Hmong?",
+      "cta": "Read the history"
+    },
+    "explore": {
+      "eyebrow": "Explore",
+      "title": "Explore the record",
+      "description": "Find your way through history, culture, people and places.",
+      "count": "No entries yet | {count} entry | {count} entries",
+      "domains": {
+        "history": "Origins, migrations and the events that shaped the Hmong people.",
+        "timeline": "Key moments in Hmong history, in chronological order.",
+        "culture": "Textiles, music, food, language, beliefs and customs.",
+        "people": "Profiles of notable Hmong people, past and present.",
+        "clans": "The Hmong clan system, family names and kinship.",
+        "population": "Where Hmong communities live today, with sourced estimates.",
+        "places": "Regions, villages and places of significance.",
+        "gallery": "Photographs, textiles and artefacts, with credits.",
+        "about": "About this project, its sources and its contributors."
+      }
+    },
+    "timeline": {
+      "eyebrow": "Timeline",
+      "title": "Moments in Hmong history",
+      "description": "A few highlights from a long and complex history. Each event links to its sources.",
+      "viewAll": "View the full timeline",
+      "category": "Category"
+    },
+    "people": {
+      "eyebrow": "People",
+      "title": "Featured people",
+      "description": "Writers, leaders, artists and others whose lives are part of the Hmong story.",
+      "viewAll": "View all people",
+      "lifespan": "Lifespan"
+    },
+    "population": {
+      "eyebrow": "Population",
+      "title": "Population at a glance",
+      "description": "Where Hmong communities live today. All figures are estimates; each one shows its year and source.",
+      "globalLabel": "Estimated global Hmong population",
+      "estimate": "Estimate",
+      "year": "Year: {year}",
+      "source": "Source: {source}",
+      "listLabel": "Estimated Hmong population by country",
+      "note": "Census methods differ between countries, and many do not count Hmong people separately. Treat these numbers as approximate.",
+      "viewAll": "Explore population data"
+    },
+    "culture": {
+      "eyebrow": "Culture",
+      "title": "Culture spotlight",
+      "description": "Living traditions carried across generations and borders.",
+      "viewAll": "Explore culture"
+    },
+    "about": {
+      "eyebrow": "About this project",
+      "title": "A shared, sourced record",
+      "body": "This platform is built to document Hmong history and culture with care: every account is sourced, and sensitive topics are treated with respect. Learn how the content is researched and how you can help.",
+      "cta": "About the project"
+    }
+  }
+}
