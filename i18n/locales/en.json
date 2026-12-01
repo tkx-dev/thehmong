@@ -94,6 +94,10 @@
       "viewAll": "View the full timeline",
       "category": "Category"
     },
+    "band": {
+      "label": "Featured quote and landscape photograph",
+      "attribution": "— {name}"
+    },
     "people": {
       "eyebrow": "People",
       "title": "Featured people",
@@ -125,5 +129,8 @@
       "body": "This platform is built to document Hmong history and culture with care: every account is sourced, and sensitive topics are treated with respect. Learn how the content is researched and how you can help.",
       "cta": "About the project"
     }
+  },
+  "media": {
+    "photoCredit": "Photo: {credit} · {license}"
   }
 }

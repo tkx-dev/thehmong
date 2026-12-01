@@ -9,6 +9,19 @@ export type NavKey =
   | 'gallery'
   | 'about'
 
+export interface ImageAsset {
+  /** Public path or absolute URL. */
+  src: string
+  alt: string
+  width: number
+  height: number
+  credit: string
+  license: string
+  /** Licence deed URL; when absent the licence name renders as plain text. */
+  licenseUrl?: string
+  sourceUrl: string
+}
+
 export interface TimelineEvent {
   slug: string
   title: string
@@ -41,6 +54,7 @@ export interface CultureTopic {
   summary: string
   /** Iconify name, e.g. `lucide:scroll-text` */
   icon: string
+  image?: ImageAsset
 }
 
 export interface DomainLink {
@@ -49,11 +63,13 @@ export interface DomainLink {
   /** Iconify name, e.g. `lucide:scroll-text` */
   icon: string
   count: number
+  image?: ImageAsset
 }
 
 export interface HomeData {
-  hero: { title: string, subtitle: string }
-  intro: { body: string }
+  hero: { title: string, subtitle: string, image: ImageAsset }
+  intro: { body: string, image: ImageAsset }
+  band: { image: ImageAsset, quote: string, attribution?: string }
   domains: DomainLink[]
   events: TimelineEvent[]
   people: PersonSummary[]

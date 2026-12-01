@@ -17,6 +17,7 @@ useSeoMeta({
     <HomeIntro :intro="data.intro" />
     <HomeExplore :domains="data.domains" />
     <HomeTimeline :events="data.events" />
+    <HomeBand :band="data.band" />
     <HomePeople :people="data.people" />
     <HomePopulation :population="data.population" />
     <HomeCulture :culture="data.culture" />
