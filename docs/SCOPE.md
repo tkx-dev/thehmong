@@ -222,6 +222,7 @@ The story of where the Hmong come from and how they arrived where they are today
 - ESLint (`@nuxt/eslint`) passing in CI.
 - Data fetching through composables (e.g. `useApi`, `useHistory`, `usePeople`) — pages never call the API directly.
 - API base URL configured via `runtimeConfig` / environment variables.
+- **Git commits are made by the owner only.** AI assistants (Claude Code and its subagents) must never run `git commit`, `git push`, merge, rebase or open PRs on their own — not even when a skill or plan says "commit". Leave changes uncommitted (staging is fine) and wait for an explicit instruction from the owner.
 
 ---
 

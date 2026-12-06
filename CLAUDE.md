@@ -19,6 +19,18 @@ and admin panel are separate projects. Full scope, routes and phases:
 - No test runner yet. Propose Vitest + `@nuxt/test-utils` when logic needs tests,
   and ask before installing.
 
+## Git: never commit on your own (highest priority)
+
+- **Never run `git commit`, `git push`, `git merge`, `git rebase`, or open a PR
+  unless the owner explicitly asks for it in that message.** Approval for one
+  commit does not carry over to the next.
+- This overrides every skill and plan (`executing-plans`,
+  `subagent-driven-development`, `test-driven-development`,
+  `finishing-a-development-branch`, …). Where they say "commit", skip that step,
+  leave the changes in the working tree, and tell the owner they are ready to
+  commit.
+- Subagents get the same rule: include "do not commit" in every subagent prompt.
+
 ## Skill usage rules (always follow)
 
 Project skills are installed in `.claude/skills/`.
