@@ -108,6 +108,9 @@
   --accent: var(--color-primary-700);
   --accent-foreground: #fff;
   --ring: var(--color-primary-600);
+  /* Decorative paj ntaub line motifs and their soft halo (non-text, aria-hidden). */
+  --ornament: oklch(0.45 0.08 270 / 0.13);
+  --glow: oklch(0.62 0.12 270 / 0.07);
 }
 
 .dark {
@@ -123,6 +126,8 @@
   --accent: var(--color-primary-300);
   --accent-foreground: var(--color-primary-950);
   --ring: var(--color-primary-300);
+  --ornament: oklch(0.82 0.06 270 / 0.16);
+  --glow: oklch(0.55 0.16 270 / 0.16);
 }
 
 @theme inline {
@@ -138,6 +143,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
+  --color-ornament: var(--ornament);
 
   /* Inter covers Latin + Latin Extended (Hmong RPA); Thai falls back to Noto Sans Thai. */
   --font-sans: "Inter", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
@@ -206,6 +212,18 @@
     transform: none;
   }
 
+  /* Motif strokes draw themselves in when their SVG is revealed. */
+  .js [data-reveal] .motif-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 3.2s var(--ease-out-expo);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 150ms);
+  }
+
+  .js [data-reveal][data-revealed] .motif-stroke {
+    stroke-dashoffset: 0;
+  }
+
   .page-enter-active,
   .page-leave-active {
     transition: opacity 0.35s var(--ease-smooth);
@@ -214,5 +232,30 @@
   .page-enter-from,
   .page-leave-to {
     opacity: 0;
+  }
+}
+
+/* Motifs drift and turn very slightly as they pass through the viewport.
+ * Scroll-linked (never auto-playing) and uses `translate`/`rotate`, so it
+ * composes with the reveal `transform`. Browsers without scroll timelines
+ * simply show the motif still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motif-drift {
+      animation: motif-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes motif-drift {
+  from {
+    translate: 0 6%;
+    rotate: -3deg;
+  }
+
+  to {
+    translate: 0 -6%;
+    rotate: 3deg;
   }
 }

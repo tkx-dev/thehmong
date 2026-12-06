@@ -16,7 +16,11 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section aria-labelledby="home-population-title" class="bg-surface-muted">
+  <section aria-labelledby="home-population-title" class="relative isolate overflow-clip bg-surface-muted">
+    <UiMotif
+      name="elephant-foot"
+      class="motif-drift absolute -bottom-12 -left-16 -z-10 hidden size-[22rem] text-ornament lg:block"
+    />
     <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
       <UiSectionHeading
         heading-id="home-population-title"

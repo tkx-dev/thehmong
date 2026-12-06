@@ -22,6 +22,7 @@ const { t } = useI18n()
               {{ t('home.timeline.viewAll') }}
             </UiButton>
           </div>
+          <UiMotif name="waves" class="mt-20 hidden w-full max-w-sm text-ornament lg:block" :stroke-width="1.25" />
         </div>
       </div>
 

@@ -7,7 +7,11 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section aria-labelledby="home-hero-title" class="bg-background">
+  <section aria-labelledby="home-hero-title" class="relative isolate overflow-clip bg-background">
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 hidden h-[34rem] lg:block" aria-hidden="true">
+      <UiMotif name="snail" class="motif-drift absolute top-14 -left-24 size-[22rem] text-ornament xl:left-[calc(50%-46rem)]" />
+      <UiMotif name="star-flower" class="motif-drift absolute top-28 -right-20 size-[19rem] text-ornament xl:right-[calc(50%-44rem)]" />
+    </div>
     <!-- Content first in the DOM so the h1 and CTAs are read and focused before the photo credit. -->
     <div class="mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pt-28">
       <p class="text-base font-medium text-muted motion-safe:animate-rise sm:text-lg">

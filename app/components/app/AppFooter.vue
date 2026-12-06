@@ -21,7 +21,11 @@ const groups = computed(() => [
 </script>
 
 <template>
-  <footer class="bg-surface-muted">
+  <footer class="relative isolate overflow-clip bg-surface-muted">
+    <UiMotif
+      name="snail"
+      class="absolute -right-24 -bottom-28 -z-10 hidden size-[24rem] text-ornament md:block"
+    />
     <div class="mx-auto grid max-w-7xl gap-12 px-4 pt-16 pb-12 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:px-8">
       <div class="max-w-md">
         <AppLogo />
