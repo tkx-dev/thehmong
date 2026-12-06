@@ -12,7 +12,7 @@ const { t } = useI18n()
     :aria-label="t('home.band.label')"
     class="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-surface-muted md:min-h-[36rem] lg:min-h-[44rem]"
   >
-    <!-- Quote before the photo credit in reading order. -->
+    <!-- Quote before the photo in reading order. -->
     <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pt-24 pb-20 sm:px-6 lg:px-8">
       <!-- Panel at 90% background: text keeps >= 6:1 over any pixel, both themes. -->
       <figure v-reveal class="max-w-xl rounded-3xl bg-background/90 p-8 backdrop-blur-xl sm:p-10">
@@ -31,7 +31,6 @@ const { t } = useI18n()
       :image="band.image"
       fill
       sizes="sm:100vw md:100vw lg:100vw xl:100vw"
-      credit-position="overlay"
     />
   </section>
 </template>

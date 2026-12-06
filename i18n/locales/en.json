@@ -83,7 +83,7 @@
         "clans": "The Hmong clan system, family names and kinship.",
         "population": "Where Hmong communities live today, with sourced estimates.",
         "places": "Regions, villages and places of significance.",
-        "gallery": "Photographs, textiles and artefacts, with credits.",
+        "gallery": "Photographs, textiles and artefacts.",
         "about": "About this project, its sources and its contributors."
       }
     },
@@ -129,8 +129,5 @@
       "body": "This platform is built to document Hmong history and culture with care: every account is sourced, and sensitive topics are treated with respect. Learn how the content is researched and how you can help.",
       "cta": "About the project"
     }
-  },
-  "media": {
-    "photoCredit": "Photo: {credit} · {license}"
   }
 }

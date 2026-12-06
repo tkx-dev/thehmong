@@ -15,11 +15,6 @@ export interface ImageAsset {
   alt: string
   width: number
   height: number
-  credit: string
-  license: string
-  /** Licence deed URL; when absent the licence name renders as plain text. */
-  licenseUrl?: string
-  sourceUrl: string
 }
 
 export interface TimelineEvent {

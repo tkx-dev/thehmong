@@ -26,10 +26,8 @@ const zoom = 'transition-transform duration-[900ms] ease-out-expo group-hover:sc
 
 <template>
   <!--
-    The card is not one big <a>: the photo credit holds its own links, and links
-    cannot nest. The title link's ::after covers the card, and the credit sits
-    above it (z-10) so it stays clickable. The card shows the focus ring when the
-    title link is focused.
+    Only the title is a link; its ::after stretches over the whole card. The card
+    shows the focus ring when the title link is focused.
   -->
   <UiCard
     as="article"
@@ -42,7 +40,6 @@ const zoom = 'transition-transform duration-[900ms] ease-out-expo group-hover:sc
         :image="image"
         :ratio="ratio"
         :sizes="sizes"
-        credit-position="overlay"
         :img-class="[zoom, imgClass].filter(Boolean).join(' ')"
       />
       <div

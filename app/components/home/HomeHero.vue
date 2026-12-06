@@ -12,7 +12,7 @@ const { t } = useI18n()
       <UiMotif name="snail" class="motif-drift absolute top-14 -left-24 size-[22rem] text-ornament xl:left-[calc(50%-46rem)]" />
       <UiMotif name="star-flower" class="motif-drift absolute top-28 -right-20 size-[19rem] text-ornament xl:right-[calc(50%-44rem)]" />
     </div>
-    <!-- Content first in the DOM so the h1 and CTAs are read and focused before the photo credit. -->
+    <!-- Content first in the DOM so the h1 and CTAs are read and focused before the photo. -->
     <div class="mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pt-28">
       <p class="text-base font-medium text-muted motion-safe:animate-rise sm:text-lg">
         {{ t('home.hero.eyebrow') }}
@@ -44,7 +44,6 @@ const { t } = useI18n()
           fill
           priority
           sizes="sm:100vw md:100vw lg:100vw xl:1280px"
-          credit-position="overlay"
           img-class="motion-safe:animate-settle"
         />
       </div>
