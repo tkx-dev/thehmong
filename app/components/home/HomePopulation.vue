@@ -16,8 +16,8 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section aria-labelledby="home-population-title" class="border-y border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+  <section aria-labelledby="home-population-title" class="bg-surface-muted">
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
       <UiSectionHeading
         heading-id="home-population-title"
         :eyebrow="t('home.population.eyebrow')"
@@ -31,45 +31,39 @@ const rows = computed(() => {
         </template>
       </UiSectionHeading>
 
-      <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-20">
         <!-- Global estimate -->
-        <div class="min-w-0 lg:col-span-4">
-          <div class="rounded-lg border border-border bg-brand-subtle p-6 sm:p-8">
-            <p class="text-base font-medium text-foreground">
-              {{ t('home.population.globalLabel') }}
-            </p>
-            <p class="mt-3 font-serif text-4xl font-semibold break-words text-foreground sm:text-5xl">
-              {{ format(population.globalEstimate) }}
-            </p>
-            <p class="mt-4">
-              <span class="inline-flex rounded-full border border-brand px-3 py-0.5 text-xs font-semibold tracking-wide text-brand uppercase">
-                {{ t('home.population.estimate') }}
-              </span>
-            </p>
-            <p class="mt-4 text-sm text-muted">
-              {{ t('home.population.year', { year: population.year }) }}
-            </p>
-            <p class="mt-1 text-sm break-words text-muted">
-              {{ t('home.population.source', { source: population.source }) }}
-            </p>
-          </div>
+        <div v-reveal class="min-w-0 lg:col-span-4">
+          <p class="text-base text-muted">
+            {{ t('home.population.globalLabel') }}
+          </p>
+          <p class="mt-2 text-6xl font-semibold tracking-[-0.04em] break-words text-foreground tabular-nums sm:text-7xl">
+            {{ format(population.globalEstimate) }}
+          </p>
+          <p class="mt-4 text-sm font-medium text-brand">
+            {{ t('home.population.estimate') }}
+          </p>
+          <p class="mt-3 text-sm text-muted">
+            {{ t('home.population.year', { year: population.year }) }}
+          </p>
+          <p class="mt-1 text-sm break-words text-muted">
+            {{ t('home.population.source', { source: population.source }) }}
+          </p>
         </div>
 
         <!-- Per-country figures: values are always shown as text; bars are decorative. -->
         <div class="min-w-0 lg:col-span-8">
-          <ul :aria-label="t('home.population.listLabel')" class="flex flex-col gap-7">
-            <li v-for="row in rows" :key="row.countryCode">
+          <ul :aria-label="t('home.population.listLabel')" class="flex flex-col gap-9">
+            <li v-for="(row, index) in rows" :key="row.countryCode" v-reveal="index * 70">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <span class="font-serif text-lg font-semibold text-foreground">{{ row.country }}</span>
-                <span class="flex flex-wrap items-center gap-2">
+                <span class="text-lg font-medium text-foreground">{{ row.country }}</span>
+                <span class="flex flex-wrap items-baseline gap-2">
                   <span class="text-lg font-semibold text-foreground tabular-nums">{{ format(row.estimate) }}</span>
-                  <span class="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold tracking-wide text-muted uppercase">
-                    {{ t('home.population.estimate') }}
-                  </span>
+                  <span class="text-xs text-muted">{{ t('home.population.estimate') }}</span>
                 </span>
               </div>
-              <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-surface-muted" aria-hidden="true">
-                <div class="h-full rounded-full bg-brand" :style="{ width: row.width }" />
+              <div class="mt-3 h-1 w-full overflow-hidden rounded-full bg-border" aria-hidden="true">
+                <div class="reveal-bar h-full rounded-full bg-brand" :style="{ width: row.width }" />
               </div>
               <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
                 <span>{{ t('home.population.year', { year: row.year }) }}</span>
@@ -77,7 +71,7 @@ const rows = computed(() => {
               </p>
             </li>
           </ul>
-          <p class="mt-10 flex gap-3 text-sm text-pretty text-muted">
+          <p class="mt-12 flex gap-3 text-sm text-pretty text-muted">
             <Icon name="lucide:info" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {{ t('home.population.note') }}
           </p>

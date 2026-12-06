@@ -7,54 +7,43 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section
-    aria-labelledby="home-hero-title"
-    class="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-background md:min-h-[60svh] lg:min-h-[36rem]"
-  >
+  <section aria-labelledby="home-hero-title" class="bg-background">
     <!-- Content first in the DOM so the h1 and CTAs are read and focused before the photo credit. -->
-    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pt-16 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
-      <div class="min-w-0 lg:w-1/2">
-        <p class="mb-5 flex items-center gap-3 text-sm font-semibold tracking-wider text-foreground uppercase">
-          <span class="h-0.5 w-8 shrink-0 bg-accent" aria-hidden="true" />
-          {{ t('home.hero.eyebrow') }}
-        </p>
-        <h1
-          id="home-hero-title"
-          class="font-serif text-4xl leading-tight font-semibold text-balance break-words text-foreground sm:text-5xl lg:text-6xl"
-        >
-          {{ hero.title }}
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg text-pretty text-foreground sm:text-xl">
-          {{ hero.subtitle }}
-        </p>
-        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <UiButton to="/history" trailing-icon="lucide:arrow-right">
-            {{ t('home.hero.primaryCta') }}
-          </UiButton>
-          <UiButton to="/timeline" variant="secondary">
-            {{ t('home.hero.secondaryCta') }}
-          </UiButton>
-        </div>
+    <div class="mx-auto max-w-5xl px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:px-8 lg:pt-28">
+      <p class="text-base font-medium text-muted motion-safe:animate-rise sm:text-lg">
+        {{ t('home.hero.eyebrow') }}
+      </p>
+      <h1
+        id="home-hero-title"
+        class="mt-4 text-4xl leading-[1.06] font-semibold text-balance break-words text-foreground motion-safe:animate-rise motion-safe:[animation-delay:80ms] sm:text-6xl lg:text-7xl"
+      >
+        {{ hero.title }}
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted motion-safe:animate-rise motion-safe:[animation-delay:160ms] sm:text-xl">
+        {{ hero.subtitle }}
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:240ms] sm:flex-row sm:flex-wrap">
+        <UiButton to="/history" trailing-icon="lucide:arrow-right">
+          {{ t('home.hero.primaryCta') }}
+        </UiButton>
+        <UiButton to="/timeline" variant="secondary">
+          {{ t('home.hero.secondaryCta') }}
+        </UiButton>
       </div>
     </div>
 
-    <UiFigure
-      :image="hero.image"
-      fill
-      priority
-      sizes="sm:100vw md:100vw lg:100vw xl:100vw"
-      credit-position="overlay"
-    />
-
-    <!--
-      Token scrim. Every hero text colour is text-foreground, and the scrim keeps at
-      least 75% background opacity under the text column (>= 8:1 even over pure
-      black or white pixels, in both themes). On lg the gradient only fades out
-      past 55% of the width, beyond the text column.
-    -->
-    <div
-      class="pointer-events-none absolute inset-0 bg-background/75 lg:bg-transparent lg:bg-linear-to-r lg:from-background/90 lg:via-background/75 lg:via-55% lg:to-background/0"
-      aria-hidden="true"
-    />
+    <!-- The photo eases in by scale only (no fade), so it still paints early for LCP. -->
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] bg-surface-muted sm:aspect-[16/9] lg:aspect-[21/9]">
+        <UiFigure
+          :image="hero.image"
+          fill
+          priority
+          sizes="sm:100vw md:100vw lg:100vw xl:1280px"
+          credit-position="overlay"
+          img-class="motion-safe:animate-settle"
+        />
+      </div>
+    </div>
   </section>
 </template>

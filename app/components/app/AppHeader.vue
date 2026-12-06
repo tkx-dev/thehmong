@@ -17,26 +17,46 @@ function onKeydown(event: KeyboardEvent) {
 
 watch(() => route.fullPath, () => close())
 
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
+// The bar is flat at the top of the page and turns to frosted glass once scrolled.
+const scrolled = ref(false)
+function onScroll() {
+  scrolled.value = window.scrollY > 8
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', onScroll)
+})
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+const iconButton = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-2.5 text-sm text-muted transition-colors duration-300 hover:text-foreground aria-[current=page]:text-foreground'
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-    <div class="textile-stripe" aria-hidden="true" />
-    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-2 sm:px-6 lg:px-8">
+  <header
+    :class="[
+      'sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ease-out-expo motion-reduce:transition-none',
+      scrolled || open
+        ? 'border-border/70 bg-background/80 backdrop-blur-xl backdrop-saturate-150'
+        : 'border-transparent bg-background'
+    ]"
+  >
+    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-1 sm:px-6 lg:px-8">
       <AppLogo class="shrink-0" />
 
       <nav :aria-label="t('header.primaryNav')" class="hidden min-w-0 flex-1 xl:block">
-        <ul class="flex flex-wrap items-center justify-center gap-x-1 gap-y-0">
+        <ul class="flex flex-wrap items-center justify-center gap-x-0.5">
           <li v-for="item in navItems" :key="item.key">
             <NuxtLinkLocale
               :to="item.to"
               :class="[
-                'inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted hover:text-brand',
-                'aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8',
+                'inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted transition-colors duration-300 hover:text-foreground',
+                'aria-[current=page]:font-medium aria-[current=page]:text-foreground',
                 focusRing
               ]"
             >
@@ -46,16 +66,13 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
         </ul>
       </nav>
 
-      <div class="ml-auto flex shrink-0 items-center gap-1 xl:ml-0">
-        <NuxtLinkLocale
-          to="/search"
-          :class="['inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted aria-[current=page]:text-brand', focusRing]"
-        >
-          <Icon name="lucide:search" class="size-5" aria-hidden="true" />
+      <div class="ml-auto flex shrink-0 items-center xl:ml-0">
+        <NuxtLinkLocale to="/search" :class="[iconButton, focusRing]">
+          <Icon name="lucide:search" class="size-[1.125rem]" aria-hidden="true" />
           <span class="sr-only sm:not-sr-only">{{ t('nav.search') }}</span>
         </NuxtLinkLocale>
 
-        <ThemeToggle />
+        <AppThemeToggle />
 
         <button
           ref="menuButton"
@@ -63,35 +80,42 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
           :aria-expanded="open"
           :aria-controls="menuId"
           :aria-label="open ? t('header.closeMenu') : t('header.openMenu')"
-          :class="['inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors duration-150 hover:bg-surface-muted xl:hidden', focusRing]"
+          :class="['inline-flex size-11 items-center justify-center rounded-full text-foreground xl:hidden', focusRing]"
           @click="open = !open"
         >
-          <Icon :name="open ? 'lucide:x' : 'lucide:menu'" class="size-6" aria-hidden="true" />
+          <Icon :name="open ? 'lucide:x' : 'lucide:menu'" class="size-5" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <nav
-      v-show="open"
-      :id="menuId"
-      :aria-label="t('header.mobileNav')"
-      class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background xl:hidden"
+    <Transition
+      enter-active-class="transition duration-500 ease-out-expo motion-reduce:transition-none"
+      enter-from-class="opacity-0 -translate-y-2"
+      leave-active-class="transition duration-200 ease-in motion-reduce:transition-none"
+      leave-to-class="opacity-0 -translate-y-1"
     >
-      <ul class="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:grid-cols-2 sm:px-6">
-        <li v-for="item in navItems" :key="item.key">
-          <NuxtLinkLocale
-            :to="item.to"
-            :class="[
-              'flex min-h-12 items-center rounded-md border-l-2 border-transparent px-3 py-2 text-base font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted',
-              'aria-[current=page]:border-accent aria-[current=page]:bg-brand-subtle aria-[current=page]:text-brand',
-              focusRing
-            ]"
-            @click="close()"
-          >
-            {{ t(`nav.${item.key}`) }}
-          </NuxtLinkLocale>
-        </li>
-      </ul>
-    </nav>
+      <nav
+        v-show="open"
+        :id="menuId"
+        :aria-label="t('header.mobileNav')"
+        class="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border/70 xl:hidden"
+      >
+        <ul class="mx-auto grid max-w-7xl px-4 pt-4 pb-10 sm:grid-cols-2 sm:gap-x-8 sm:px-6">
+          <li v-for="item in navItems" :key="item.key">
+            <NuxtLinkLocale
+              :to="item.to"
+              :class="[
+                'flex min-h-12 items-center rounded-lg py-2 text-2xl font-semibold tracking-tight text-foreground/70 transition-colors duration-300 hover:text-foreground',
+                'aria-[current=page]:text-foreground',
+                focusRing
+              ]"
+              @click="close()"
+            >
+              {{ t(`nav.${item.key}`) }}
+            </NuxtLinkLocale>
+          </li>
+        </ul>
+      </nav>
+    </Transition>
   </header>
 </template>

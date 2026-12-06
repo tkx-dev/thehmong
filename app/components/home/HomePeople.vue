@@ -15,7 +15,7 @@ function initials(name: string): string {
 
 <template>
   <section aria-labelledby="home-people-title" class="bg-background">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
       <UiSectionHeading
         heading-id="home-people-title"
         :eyebrow="t('home.people.eyebrow')"
@@ -29,19 +29,19 @@ function initials(name: string): string {
         </template>
       </UiSectionHeading>
 
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-        <li v-for="person in people" :key="person.slug">
+      <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <li v-for="(person, index) in people" :key="person.slug" v-reveal="(index % 4) * 80">
           <UiCard :to="`/people/${person.slug}`">
             <span
-              class="inline-flex size-16 items-center justify-center rounded-full bg-brand-subtle font-serif text-xl font-semibold text-brand"
+              class="inline-flex size-14 items-center justify-center rounded-full bg-background text-lg font-semibold tracking-tight text-foreground"
               aria-hidden="true"
             >
               {{ initials(person.name) }}
             </span>
-            <h3 class="mt-5 font-serif text-xl font-semibold text-foreground group-hover:text-brand">
+            <h3 class="mt-6 text-xl font-semibold text-foreground">
               {{ person.name }}
             </h3>
-            <p class="mt-1 text-sm font-semibold text-accent">
+            <p class="mt-1 text-sm font-medium text-foreground">
               {{ person.field }}
             </p>
             <p class="mt-1 text-sm text-muted">

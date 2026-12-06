@@ -20,8 +20,8 @@ withDefaults(defineProps<{
   imgClass: undefined
 })
 
-// Subtle zoom on hover, disabled under reduced motion.
-const zoom = 'transition-transform duration-200 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+// Slow, subtle zoom on hover, disabled under reduced motion.
+const zoom = 'transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
 </script>
 
 <template>
@@ -34,7 +34,7 @@ const zoom = 'transition-transform duration-200 ease-out group-hover:scale-[1.03
   <UiCard
     as="article"
     :padded="true"
-    class="relative transition-colors duration-150 hover:border-brand motion-reduce:transition-none has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring has-[[data-card-link]:focus-visible]:ring-offset-2 has-[[data-card-link]:focus-visible]:ring-offset-background"
+    class="relative transition-transform duration-500 ease-out-expo hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring has-[[data-card-link]:focus-visible]:ring-offset-2 has-[[data-card-link]:focus-visible]:ring-offset-background"
   >
     <template #media>
       <UiFigure
@@ -47,17 +47,16 @@ const zoom = 'transition-transform duration-200 ease-out group-hover:scale-[1.03
       />
       <div
         v-else
-        class="flex items-center justify-center bg-brand-subtle text-brand"
+        class="flex items-center justify-center bg-border/60 text-muted"
         :style="{ aspectRatio: ratio }"
         aria-hidden="true"
       >
         <Icon v-if="icon" :name="icon" class="size-12 text-5xl" />
       </div>
-      <div class="textile-stripe" aria-hidden="true" />
     </template>
 
     <slot name="before" />
-    <h3 class="font-serif text-xl font-semibold text-foreground group-hover:text-brand">
+    <h3 class="text-xl font-semibold text-foreground">
       <NuxtLinkLocale
         :to="to"
         data-card-link

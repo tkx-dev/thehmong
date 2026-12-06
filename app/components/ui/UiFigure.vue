@@ -52,7 +52,7 @@ const cropped = computed(() => props.fill || !!props.ratio)
     </div>
     <figcaption
       :class="overlay
-        ? 'absolute bottom-0 right-0 z-10 max-w-full break-words rounded-tl-md bg-background/80 px-2 py-1 text-xs text-foreground'
+        ? 'absolute right-2 bottom-2 z-10 max-w-[calc(100%-1rem)] break-words rounded-md bg-background/90 px-2 py-0.5 text-xs leading-snug text-foreground backdrop-blur-md'
         : 'relative z-10 mt-2 break-words text-xs text-muted'"
     >
       <i18n-t keypath="media.photoCredit" tag="span">

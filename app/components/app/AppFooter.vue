@@ -21,26 +21,25 @@ const groups = computed(() => [
 </script>
 
 <template>
-  <footer class="mt-24 border-t border-border bg-surface-muted">
-    <div class="textile-stripe" aria-hidden="true" />
-    <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:px-8">
+  <footer class="bg-surface-muted">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 pt-16 pb-12 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:px-8">
       <div class="max-w-md">
         <AppLogo />
-        <p class="mt-4 text-foreground">
+        <p class="mt-4 text-sm leading-relaxed text-muted">
           {{ t('footer.mission') }}
         </p>
       </div>
 
       <nav :aria-label="t('footer.navLabel')" class="grid grid-cols-2 gap-8 sm:grid-cols-3">
         <div v-for="group in groups" :key="group.id">
-          <h2 :id="`footer-${group.id}`" class="font-sans text-sm font-semibold tracking-wide text-foreground uppercase">
+          <h2 :id="`footer-${group.id}`" class="text-sm font-semibold text-foreground">
             {{ t(`footer.groups.${group.id}`) }}
           </h2>
-          <ul class="mt-3 space-y-1" :aria-labelledby="`footer-${group.id}`">
+          <ul class="mt-3" :aria-labelledby="`footer-${group.id}`">
             <li v-for="link in group.items" :key="link.to">
               <NuxtLinkLocale
                 :to="link.to"
-                class="inline-flex min-h-11 items-center rounded-sm text-foreground underline-offset-4 hover:text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted"
+                class="inline-flex min-h-11 items-center rounded-sm text-sm text-muted transition-colors duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-muted"
               >
                 {{ link.label }}
               </NuxtLinkLocale>
@@ -49,8 +48,8 @@ const groups = computed(() => [
         </div>
       </nav>
     </div>
-    <div class="border-t border-border">
-      <p class="mx-auto max-w-7xl px-4 py-6 text-sm text-muted sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="border-t border-border py-6 text-xs text-muted">
         {{ t('footer.copyright', { year, name: t('site.name') }) }}
       </p>
     </div>

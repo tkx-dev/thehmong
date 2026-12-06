@@ -19,23 +19,24 @@ withDefaults(defineProps<{
 
 <template>
   <div
+    v-reveal
     :class="[
-      'flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between',
+      'flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between',
       align === 'center' && 'sm:flex-col sm:items-center text-center'
     ]"
   >
     <div :class="['max-w-3xl', align === 'center' && 'mx-auto']">
-      <p v-if="eyebrow" class="mb-3 text-sm font-semibold tracking-wider text-accent uppercase">
+      <p v-if="eyebrow" class="mb-3 text-base font-medium text-muted">
         {{ eyebrow }}
       </p>
       <component
         :is="as"
         :id="headingId"
-        class="font-serif text-3xl leading-tight font-semibold text-balance text-foreground sm:text-4xl"
+        class="text-4xl leading-[1.08] font-semibold text-balance text-foreground sm:text-5xl"
       >
         {{ title }}
       </component>
-      <p v-if="description" class="mt-4 text-lg text-pretty text-muted">
+      <p v-if="description" class="mt-5 text-lg leading-relaxed text-pretty text-muted sm:text-xl">
         {{ description }}
       </p>
     </div>

@@ -8,7 +8,8 @@
  * Brand palettes — generates utilities like bg-primary-600, text-accent-400.
  * Inspired by traditional Hmong textile (paj ntaub) colors:
  *   primary   = deep indigo   secondary = crimson red
- *   accent    = marigold gold  neutral  = warm stone
+ *   accent    = marigold gold  neutral  = cool grey
+ * The current look is near-monochrome: only primary is used, sparingly.
  * ------------------------------------------------------------------------- */
 @theme {
   --color-primary-50: oklch(0.97 0.014 270);
@@ -47,57 +48,81 @@
   --color-accent-900: oklch(0.4 0.1 50);
   --color-accent-950: oklch(0.28 0.07 50);
 
-  --color-neutral-50: oklch(0.985 0.002 75);
-  --color-neutral-100: oklch(0.97 0.004 75);
-  --color-neutral-200: oklch(0.92 0.006 75);
-  --color-neutral-300: oklch(0.87 0.008 75);
-  --color-neutral-400: oklch(0.71 0.01 70);
-  --color-neutral-500: oklch(0.55 0.012 60);
-  --color-neutral-600: oklch(0.45 0.012 60);
-  --color-neutral-700: oklch(0.37 0.01 60);
-  --color-neutral-800: oklch(0.27 0.008 60);
-  --color-neutral-900: oklch(0.21 0.006 60);
-  --color-neutral-950: oklch(0.15 0.005 60);
+  --color-neutral-50: oklch(0.985 0.001 286);
+  --color-neutral-100: oklch(0.97 0.0025 286);
+  --color-neutral-200: oklch(0.92 0.003 286);
+  --color-neutral-300: oklch(0.87 0.004 286);
+  --color-neutral-400: oklch(0.72 0.006 286);
+  --color-neutral-500: oklch(0.58 0.007 286);
+  --color-neutral-600: oklch(0.5 0.007 286);
+  --color-neutral-700: oklch(0.38 0.006 286);
+  --color-neutral-800: oklch(0.3 0.005 286);
+  --color-neutral-900: oklch(0.21 0.004 286);
+  --color-neutral-950: oklch(0.13 0.002 286);
 
   --color-success: oklch(0.63 0.17 150);
   --color-warning: oklch(0.77 0.17 72);
   --color-danger: oklch(0.58 0.22 27);
   --color-info: oklch(0.62 0.17 245);
+
+  /* Motion: one confident ease for entrances, a symmetric one for fades. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-rise: rise 1.1s var(--ease-out-expo) both;
+  --animate-settle: settle 2.2s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.25rem, 0);
+    }
+  }
+
+  /* Transform only, so the hero photo still counts as painted for LCP. */
+  @keyframes settle {
+    from {
+      transform: scale(1.08);
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------
  * Semantic tokens — use these in components so light/dark switch for free:
- *   bg-background text-foreground, bg-surface, border-border, text-muted,
- *   bg-brand text-brand-foreground, ring-ring
+ *   bg-background text-foreground, bg-surface, bg-surface-muted,
+ *   border-border, text-muted, bg-brand text-brand-foreground, ring-ring
+ *
+ * Quiet-luxury direction: near-monochrome greys, with indigo reserved for
+ * links, focus and small data highlights. Imagery carries the colour.
  * ------------------------------------------------------------------------- */
 :root {
-  --background: var(--color-neutral-50);
+  --background: #fff;
   --foreground: var(--color-neutral-900);
   --surface: #fff;
+  --surface-muted: var(--color-neutral-100);
   --muted: var(--color-neutral-600);
   --border: var(--color-neutral-200);
-  --brand: var(--color-primary-600);
+  --brand: var(--color-primary-700);
   --brand-foreground: #fff;
   --brand-subtle: var(--color-primary-50);
-  --surface-muted: var(--color-neutral-100);
-  --accent: var(--color-accent-800);
+  --accent: var(--color-primary-700);
   --accent-foreground: #fff;
-  --ring: var(--color-primary-500);
+  --ring: var(--color-primary-600);
 }
 
 .dark {
   --background: var(--color-neutral-950);
   --foreground: var(--color-neutral-100);
   --surface: var(--color-neutral-900);
+  --surface-muted: oklch(0.2 0.004 286);
   --muted: var(--color-neutral-400);
   --border: var(--color-neutral-800);
-  --brand: var(--color-primary-400);
+  --brand: var(--color-primary-300);
   --brand-foreground: var(--color-primary-950);
   --brand-subtle: var(--color-primary-950);
-  --surface-muted: var(--color-neutral-800);
-  --accent: var(--color-accent-400);
-  --accent-foreground: var(--color-neutral-950);
-  --ring: var(--color-primary-400);
+  --accent: var(--color-primary-300);
+  --accent-foreground: var(--color-primary-950);
+  --ring: var(--color-primary-300);
 }
 
 @theme inline {
@@ -114,38 +139,80 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-ring: var(--ring);
 
-  --font-sans: "Noto Sans", "Noto Sans Thai", system-ui, sans-serif;
-  --font-serif: "Noto Serif", "Noto Sans Thai", Georgia, serif;
+  /* Inter covers Latin + Latin Extended (Hmong RPA); Thai falls back to Noto Sans Thai. */
+  --font-sans: "Inter", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
+  html {
+    /* Keep in-page targets and focused elements clear of the sticky header. */
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     @apply bg-background font-sans text-foreground antialiased;
     line-height: 1.65;
+    font-feature-settings: "cv11", "ss03";
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-serif;
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+
+  ::selection {
+    @apply bg-brand text-brand-foreground;
   }
 }
 
-/* Keep in-page targets and focused elements clear of the sticky header. */
-@layer base {
-  html {
-    scroll-padding-top: 5rem;
+/* -------------------------------------------------------------------------
+ * Motion. Everything below is skipped under prefers-reduced-motion, and the
+ * reveal start state only applies once the pre-paint script has added `.js`
+ * to <html>, so content never stays hidden without JavaScript.
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 0.9s var(--ease-out-expo),
+      transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-}
 
-/* Thin zig-zag band echoing paj ntaub triangle borders. Decorative only. */
-@utility textile-stripe {
-  height: 6px;
-  background-color: var(--brand);
-  background-image:
-    linear-gradient(135deg, var(--accent) 25%, transparent 25%),
-    linear-gradient(225deg, var(--accent) 25%, transparent 25%);
-  background-position: 0 0;
-  background-size: 12px 12px;
+  .js [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Data bars grow from the start edge once their row is revealed. */
+  .js [data-reveal] .reveal-bar {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease-out-expo);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 200ms);
+  }
+
+  .js [dir="rtl"] [data-reveal] .reveal-bar,
+  .js[dir="rtl"] [data-reveal] .reveal-bar {
+    transform-origin: right;
+  }
+
+  .js [data-reveal][data-revealed] .reveal-bar {
+    transform: none;
+  }
+
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.35s var(--ease-smooth);
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 0;
+  }
 }

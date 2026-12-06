@@ -13,6 +13,10 @@ export default defineNuxtConfig({
     '@nuxt/fonts'
   ],
   devtools: { enabled: true },
+  app: {
+    // Styles live in main.css and are disabled under prefers-reduced-motion.
+    pageTransition: { name: 'page', mode: 'out-in' }
+  },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-07-15',
   runtimeConfig: {
@@ -31,8 +35,7 @@ export default defineNuxtConfig({
     provider: 'google',
     defaults: { styles: ['normal'], subsets: ['latin', 'latin-ext', 'vietnamese'] },
     families: [
-      { name: 'Noto Serif', weights: [400, 600, 700] },
-      { name: 'Noto Sans', weights: [400, 500, 600, 700] },
+      { name: 'Inter', weights: [400, 500, 600, 700] },
       { name: 'Noto Sans Thai', weights: [400, 500, 600, 700], subsets: ['thai'], global: true }
     ]
   },

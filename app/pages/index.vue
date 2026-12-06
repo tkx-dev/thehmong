@@ -25,7 +25,7 @@ useSeoMeta({
   </div>
 
   <div v-else-if="error" class="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8" role="alert">
-    <h1 class="font-serif text-3xl font-semibold text-balance text-foreground sm:text-4xl">
+    <h1 class="text-3xl font-semibold text-balance text-foreground sm:text-4xl">
       {{ t('home.status.errorTitle') }}
     </h1>
     <p class="mt-4 text-lg text-muted">
