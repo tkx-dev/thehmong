@@ -4,7 +4,9 @@
     "tagline": "A knowledge platform about the Hmong people"
   },
   "a11y": {
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "breadcrumb": "Breadcrumb",
+    "opensInNewTab": "opens in a new tab"
   },
   "nav": {
     "home": "Home",
@@ -128,6 +130,43 @@
       "title": "A shared, sourced record",
       "body": "This platform is built to document Hmong history and culture with care: every account is sourced, and sensitive topics are treated with respect. Learn how the content is researched and how you can help.",
       "cta": "About the project"
+    }
+  },
+  "history": {
+    "seo": {
+      "title": "Hmong history",
+      "description": "The history of the Hmong people in six chapters, from origins in China and migration south to the Secret War, the refugee years and the diaspora today. Every chapter is sourced."
+    },
+    "eyebrow": "Origins & history",
+    "title": "A history of the Hmong people",
+    "chaptersTitle": "Chapters",
+    "chapterNumber": "Chapter {n}",
+    "readChapter": "Read chapter",
+    "status": {
+      "loading": "Loading the history…",
+      "errorTitle": "The history could not be loaded",
+      "errorBody": "Something went wrong while loading the content. Please try again in a moment.",
+      "retry": "Try again"
+    },
+    "sourcesBand": {
+      "title": "Sourced, and open to correction",
+      "body": "Every chapter lists the books, studies and records it draws on. Where sources disagree, or figures are only estimates, the text says so.",
+      "timeline": "Browse the timeline",
+      "sources": "All sources"
+    },
+    "article": {
+      "chapterOf": "Chapter {n} of {total}",
+      "facts": "At a glance",
+      "contents": "In this chapter",
+      "sources": "Sources",
+      "sourcesIntro": "Numbers in square brackets in the text link to these sources.",
+      "citation": "Source {n}",
+      "noteLabel": "Note on this chapter",
+      "updated": "Last updated {date}",
+      "chapterNav": "Chapters",
+      "prev": "Previous chapter",
+      "next": "Next chapter",
+      "allChapters": "All chapters"
     }
   }
 }
